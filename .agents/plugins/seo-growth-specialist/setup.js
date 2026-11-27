@@ -64,8 +64,13 @@ async function main() {
       if (!args.skipInstall && !fs.existsSync(path.resolve(pluginDir, 'node_modules'))) {
         ui.info(m.installingDeps);
         const depRes = installDependencies(pluginDir);
-        if (depRes.ok) ui.success(m.depsInstalled);
-        else ui.warn(m.depsWarning);
+        if (depRes.ok) {
+          ui.success(m.depsInstalled);
+        } else {
+          ui.warn(m.depsWarning);
+          const firstErr = (depRes.stderr || '').split(/\r?\n/).find(l => l.trim());
+          if (firstErr) console.log(`   ${ui.c.dim}${firstErr.trim()}${ui.c.reset}`);
+        }
       }
     }
 

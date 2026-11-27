@@ -351,8 +351,13 @@ async function runCli() {
       } else {
         ui.info(m.installingDeps);
         const depRes = installDependencies(coreDir);
-        if (depRes.ok) ui.success(m.depsInstalled);
-        else ui.warn(m.depsWarning);
+        if (depRes.ok) {
+          ui.success(m.depsInstalled);
+        } else {
+          ui.warn(m.depsWarning);
+          const firstErr = (depRes.stderr || '').split(/\r?\n/).find(l => l.trim());
+          if (firstErr) console.log(`   ${ui.c.dim}${firstErr.trim()}${ui.c.reset}`);
+        }
       }
 
       ui.info(m.configuringAdapters);

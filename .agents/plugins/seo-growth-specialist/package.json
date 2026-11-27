@@ -9,9 +9,9 @@
     "test": "node test/suite.test.js"
   },
   "dependencies": {
-    "mcp-server-gsc": "^0.1.0",
-    "mcp-ga4": "^0.1.0",
-    "pagespeed-insights-mcp": "^1.0.0"
+    "mcp-server-gsc": "^0.4.0",
+    "mcp-ga4": "^2.3.3",
+    "pagespeed-insights-mcp": "^2.2.0"
   },
   "engines": {
     "node": ">=18.0.0"
