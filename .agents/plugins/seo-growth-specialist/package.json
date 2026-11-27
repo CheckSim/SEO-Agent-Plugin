@@ -1,10 +1,11 @@
 {
   "name": "seo-growth-specialist",
-  "version": "1.0.0",
-  "description": "Autonomous SEO & Growth Specialist Plugin for Antigravity",
+  "version": "1.1.0",
+  "description": "Autonomous SEO & Growth Specialist Plugin for Antigravity, Claude Code, and Codex",
   "main": "runner.js",
   "scripts": {
     "setup": "node setup.js",
+    "reconfigure": "node setup.js --reconfigure",
     "test": "node test/suite.test.js"
   },
   "dependencies": {

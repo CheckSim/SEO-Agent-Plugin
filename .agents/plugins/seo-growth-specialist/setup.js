@@ -1,109 +1,104 @@
 #!/usr/bin/env node
 
 /**
- * Setup del Plugin SEO & Growth Specialist per Google Antigravity
- * 
- * 1. Verifica che mcp_config.json interno al plugin sia configurato per Antigravity.
- * 2. Inizializza credentials.json da credentials.example.json se non presente.
- * 3. Assicura i permessi di esecuzione a runner.js.
- * 4. Pulisce eventuali configurazioni legacy duplicate generate da vecchie versioni.
- * 5. Esegue la test suite di integrità.
+ * In-plugin standalone setup & reconfiguration script.
+ * Runs directly inside the installed plugin folder without requiring the root repository.
  */
 
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
 
-console.log('🚀 Avvio configurazione SEO & Growth Specialist...\n');
+const pluginDir = __dirname;
+const ui = require(path.resolve(pluginDir, 'installer/ui'));
+const { detectDefaultLang, getMessages } = require(path.resolve(pluginDir, 'installer/i18n'));
+const {
+  ensureMcpConfig,
+  cleanupLegacyRootConfig,
+  ensureRunnerExecutable,
+  installDependencies
+} = require(path.resolve(pluginDir, 'installer/plugin-setup'));
+const { runCredentialsWizard } = require(path.resolve(pluginDir, 'installer/credentials-wizard'));
+const { runVerification } = require(path.resolve(pluginDir, 'installer/verify'));
 
-// 1. Individuazione della cartella del plugin
-let pluginDir = __dirname;
-if (!fs.existsSync(path.resolve(pluginDir, 'runner.js'))) {
-  if (fs.existsSync(path.resolve(__dirname, '.agents/plugins/seo-growth-specialist/runner.js'))) {
-    pluginDir = path.resolve(__dirname, '.agents/plugins/seo-growth-specialist');
-  } else {
-    console.error('❌ Impossibile trovare runner.js del plugin.');
-    process.exit(1);
+function parseArgs(argv) {
+  const args = {
+    lang: null,
+    reconfigure: argv.includes('--reconfigure'),
+    skipInstall: argv.includes('--skip-install'),
+    skipCredentials: argv.includes('--skip-credentials'),
+    skipVerify: argv.includes('--skip-verify')
+  };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i].startsWith('--lang=')) args.lang = argv[i].slice('--lang='.length).toLowerCase();
+    else if (argv[i] === '--lang' && argv[i + 1]) args.lang = argv[++i].toLowerCase();
   }
+  return args;
 }
 
-const RUNNER_FILE = path.resolve(pluginDir, 'runner.js');
-console.log(`📍 Cartella Plugin: ${pluginDir}`);
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const prompter = ui.createPrompter();
 
-// 2. Verifica / Scrittura mcp_config.json interno (100% self-contained)
-const pluginMcpConfig = path.resolve(pluginDir, 'mcp_config.json');
-const selfContainedConfig = {
-  mcpServers: {
-    'google-search-console': { command: 'node', args: ['./runner.js', 'gsc'] },
-    'google-analytics': { command: 'node', args: ['./runner.js', 'ga4'] },
-    'pagespeed-insights': { command: 'node', args: ['./runner.js', 'pagespeed'] },
-    'seo-growth-tools': { command: 'node', args: ['./runner.js', 'tools'] }
-  }
-};
-fs.writeFileSync(pluginMcpConfig, JSON.stringify(selfContainedConfig, null, 2) + '\n', 'utf8');
-console.log('✅ Configurazione MCP interna al plugin verificata.');
-
-// 3. Pulizia retrocompatibile di .agents/mcp_config.json (se presente nella root)
-// Evita che Antigravity lanci server duplicati (8 processi invece di 4)
-const possibleRootConfig = path.resolve(pluginDir, '../../../.agents/mcp_config.json');
-const localRootConfig = path.resolve(__dirname, '.agents/mcp_config.json');
-const targetConfigs = Array.from(new Set([possibleRootConfig, localRootConfig]));
-
-for (const cfgPath of targetConfigs) {
-  if (fs.existsSync(cfgPath)) {
-    try {
-      const data = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
-      if (data.mcpServers) {
-        const legacyKeys = ['google-search-console', 'google-analytics', 'pagespeed-insights', 'seo-growth-tools'];
-        let changed = false;
-        for (const k of legacyKeys) {
-          if (data.mcpServers[k] && data.mcpServers[k].args && data.mcpServers[k].args.some(a => String(a).includes('seo-growth-specialist'))) {
-            delete data.mcpServers[k];
-            changed = true;
-          }
-        }
-        if (changed) {
-          if (Object.keys(data.mcpServers).length === 0) {
-            fs.unlinkSync(cfgPath);
-            console.log(`🧹 Rimosso file legacy ${cfgPath} (evita server duplicati).`);
-          } else {
-            fs.writeFileSync(cfgPath, JSON.stringify(data, null, 2) + '\n', 'utf8');
-            console.log(`🧹 Rimosse voci duplicate da ${cfgPath} (preservati altri server terzi).`);
-          }
-        }
+  try {
+    let lang = args.lang;
+    if (lang !== 'it' && lang !== 'en') {
+      if (args.skipCredentials && args.skipVerify) {
+        lang = detectDefaultLang();
+      } else {
+        const def = detectDefaultLang() === 'it' ? 0 : 1;
+        lang = await prompter.askChoice('Seleziona la lingua / Select language', [
+          { value: 'it', label: 'Italiano' },
+          { value: 'en', label: 'English' }
+        ], def);
       }
-    } catch {}
+    }
+
+    const m = getMessages(lang);
+    ui.printBanner(m.bannerTitle, m.reconfigureSubtitle);
+
+    if (!args.reconfigure) {
+      ensureMcpConfig(pluginDir);
+      cleanupLegacyRootConfig(path.resolve(pluginDir, '../../..'));
+      ensureRunnerExecutable(pluginDir);
+
+      if (!args.skipInstall && !fs.existsSync(path.resolve(pluginDir, 'node_modules'))) {
+        ui.info(m.installingDeps);
+        const depRes = installDependencies(pluginDir);
+        if (depRes.ok) ui.success(m.depsInstalled);
+        else ui.warn(m.depsWarning);
+      }
+    }
+
+    const credResult = await runCredentialsWizard({
+      pluginDir,
+      prompter,
+      m,
+      skipInteractive: args.skipCredentials,
+      reconfigure: args.reconfigure
+    });
+
+    const testsOk = await runVerification({
+      pluginDir,
+      creds: credResult.creds,
+      prompter,
+      m,
+      skipVerify: args.skipVerify || args.skipCredentials
+    });
+
+    if (testsOk) {
+      console.log('');
+      ui.success(m.doneTitle);
+      console.log(`  📍 ${m.doneSummaryCore(pluginDir)}`);
+      console.log(`  👉 ${m.doneReloadHints.antigravity}\n`);
+    } else {
+      process.exitCode = 1;
+    }
+  } finally {
+    prompter.close();
   }
 }
 
-// 4. Inizializzazione credentials.json
-const credPath = path.resolve(pluginDir, 'credentials.json');
-const credExamplePath = path.resolve(pluginDir, 'credentials.example.json');
-
-if (fs.existsSync(credPath)) {
-  console.log('✅ File credenziali credentials.json presente.');
-} else if (fs.existsSync(credExamplePath)) {
-  fs.copyFileSync(credExamplePath, credPath);
-  console.log('⚠️  Creato credentials.json dal template credentials.example.json.');
-  console.log(`   👉 Incolla le tue chiavi Google Cloud in:\n   ${credPath}`);
-}
-
-// 5. Permessi eseguibile
-try {
-  fs.chmodSync(RUNNER_FILE, 0o755);
-} catch {}
-
-// 6. Test Suite automatizzata
-console.log('\n🧪 Esecuzione test di integrità del plugin...');
-const testResult = spawnSync('node', [path.resolve(pluginDir, 'test/suite.test.js')], {
-  stdio: 'inherit',
-  cwd: pluginDir
-});
-
-if (testResult.status === 0) {
-  console.log('\n🎉 Setup completato con successo! Il plugin è pronto all\'uso.');
-  console.log('👉 Ricarica la finestra IDE (Cmd + Shift + P -> "Developer: Reload Window").');
-} else {
-  console.error('\n❌ Alcuni test di integrità sono falliti.');
+main().catch(err => {
+  ui.error(err.message || String(err));
   process.exit(1);
-}
+});

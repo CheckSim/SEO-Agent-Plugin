@@ -56,9 +56,10 @@ graph TD
 
 ```text
 SEO-and-Growth-Agent-Plugin/
-├── package.json                # Gestione script (setup, test) e dipendenze root
-├── setup.js                    # Script universale di auto-setup intelligente
-├── credentials.example.json    # Template di esempio pronto all'uso
+├── bin/
+│   └── cli.js                  # Installer CLI interattivo multi-ambiente (entrypoint npx)
+├── package.json                # Gestione bin & test root (zero dipendenze CLI)
+├── setup.js                    # Wrapper retrocompatibile per setup locale
 ├── README.md                   # Documentazione ufficiale in inglese (GitHub)
 ├── README_IT.md                # Questa guida completa in italiano
 ├── LICENSE                     # Licenza open-source MIT
@@ -66,23 +67,25 @@ SEO-and-Growth-Agent-Plugin/
     └── plugins/
         └── seo-growth-specialist/
             ├── plugin.json                 # Manifest formale del plugin per Antigravity
-            ├── package.json                # Dipendenze e script interni del plugin
-            ├── setup.js                    # Script di setup per installazione standalone
+            ├── package.json                # Dipendenze MCP e script interni del plugin
+            ├── setup.js                    # Script standalone per setup e --reconfigure
             ├── runner.js                   # Runner dinamico ibrido a zero-config per server MCP
             ├── credentials.json            # File UNICO di credenziali (GSC + GA4 + PageSpeed) [NON COMMETTERE]
             ├── credentials.example.json    # Template di backup per esportazione
             ├── mcp_config.json             # Configurazione generica dei 4 server MCP
+            ├── installer/                  # Moduli wizard (env-detector, adapters, credentials, verify)
             ├── rules/
             │   └── AGENTS.md               # Definizione del Ruolo, Persona e Principi Data-Driven
             ├── agents/
-            │   └── seo.md                  # Definizione Custom Agent & Subagent per il menu /agents
+            │   └── seo.md                  # Definizione Custom Agent & Subagent
             ├── server/                     # MCP Server nativo "seo-growth-tools" (Node.js puro)
             │   ├── index.js
             │   └── tools/ (suggest, indexnow, crawler, schema, serp, geo, community)
             ├── skills/
             │   └── seo-growth-specialist/  # Procedure Operative Standard & 4 Playbook
             └── test/
-                └── suite.test.js           # Suite di test unitari automatizzati (5 test)
+                ├── suite.test.js           # Suite di test unitari server MCP (6 test)
+                └── installer.test.js       # Suite di test installer, adapter e E2E
 ```
 
 ---
@@ -107,42 +110,44 @@ Il plugin include guide strategiche di riferimento immediatamente consultabili d
 ## ⚡ Prerequisiti
 
 Prima di iniziare, assicurati di avere:
-* **[Google Antigravity](https://antigravity.google)** installato e configurato.
+* Almeno un ambiente AI compatibile installato: **[Google Antigravity](https://antigravity.google)**, **Claude Code** oppure **OpenAI Codex CLI**.
 * **Node.js (>= 18.0.0)** e `npx` installati sulla macchina (`node -v`).
-* Un progetto Google Cloud con le API gratuite abilitate (vedi guida sotto).
+* Un progetto Google Cloud con le API gratuite abilitate (il wizard da terminale ti guiderà passo dopo passo).
 
 ---
 
-## 🚀 Installazione Rapida in 60 Secondi
+## 🚀 Installazione Guidata in 60 Secondi (Consigliata)
 
-### Opzione A: Installazione nel Singolo Progetto (Consigliata per Team)
-Installa il plugin direttamente nel repository del tuo sito affinché sia condiviso con tutti i collaboratori:
-
-```bash
-# Dalla cartella radice del tuo progetto:
-mkdir -p .agents/plugins/
-git clone https://github.com/CheckSim/SEO-and-Growth-Agent-Plugin.git .agents/plugins/seo-growth-specialist
-cd .agents/plugins/seo-growth-specialist
-npm run setup
-```
-
-### Opzione B: Installazione Globale (Disponibile in Tutti i Progetti)
-Rendi il plugin accessibile per qualsiasi workspace o progetto aperto su Antigravity:
+Lancia l'installer interattivo direttamente dalla root del tuo progetto (o da qualsiasi cartella per l'installazione globale) — **senza `git clone` manuale**:
 
 ```bash
-mkdir -p ~/.gemini/config/plugins/
-git clone https://github.com/CheckSim/SEO-and-Growth-Agent-Plugin.git ~/.gemini/config/plugins/seo-growth-specialist
-cd ~/.gemini/config/plugins/seo-growth-specialist
-npm run setup
+npx github:CheckSim/SEO-and-Growth-Agent-Plugin
 ```
 
-> [!TIP]
-> **Cosa fa automaticamente `npm run setup`?**
-> 1. Verifica che la configurazione MCP interna al plugin sia pronta e self-contained per Antigravity.
-> 2. Se `credentials.json` non è presente, lo crea automaticamente dal template `credentials.example.json`.
-> 3. Imposta i corretti permessi di esecuzione (`chmod 755`) su `runner.js`.
-> 4. Pulisce in automatico eventuali configurazioni legacy duplicate per evitare processi doppi.
-> 5. Esegue la suite di test unitari automatizzati certificando che l'engine sia al 100% operativo.
+Il wizard da terminale ti guiderà passo-passo:
+1. **Scelta della lingua** (`Italiano` / `English`).
+2. **Rilevamento automatico degli ambienti**: individua automaticamente **Google Antigravity**, **Claude Code** e **OpenAI Codex CLI** sulla tua macchina e ti fa scegliere uno o più target.
+3. **Scelta dello scope**: installazione **Solo nel progetto corrente** (`.agents/plugins/`, `.mcp.json`, `.codex/config.toml`) oppure **Globale** (`~/.gemini/config/plugins/`, `~/.claude.json`, `~/.codex/config.toml`).
+4. **Wizard Credenziali Guidato**: trascina nel terminale (o incolla) il JSON del Service Account Google Cloud, inserisci il GA4 Property ID numerico e la Google API Key per PageSpeed con validazione immediata, genera opzionalmente la chiave IndexNow e salva `credentials.json` con permessi `600`.
+5. **Verifica Live & Test Integrità**: testa opzionalmente le API Google (OAuth2, GSC, GA4, PageSpeed) ed esegue la suite di test automatici.
+
+### Flag CLI Utili & Setup da Clone Locale
+
+```bash
+# Avvio con flag diretti:
+npx github:CheckSim/SEO-and-Growth-Agent-Plugin --project --env=antigravity,claude --lang=it
+npx github:CheckSim/SEO-and-Growth-Agent-Plugin --global
+
+# Riconfigurare o aggiornare le credenziali in seguito:
+npx github:CheckSim/SEO-and-Growth-Agent-Plugin --reconfigure
+# Oppure dalla cartella del plugin installato:
+npm run reconfigure
+
+# In alternativa, dopo git clone manuale:
+git clone https://github.com/CheckSim/SEO-and-Growth-Agent-Plugin.git
+cd SEO-and-Growth-Agent-Plugin
+npm run setup
+```
 
 ---
 

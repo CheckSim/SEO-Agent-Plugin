@@ -58,9 +58,10 @@ graph TD
 
 ```text
 SEO-and-Growth-Agent-Plugin/
-├── package.json                # Root dependency and script manager (setup, test)
-├── setup.js                    # Universal smart auto-setup script
-├── credentials.example.json    # Clean template ready for duplication
+├── bin/
+│   └── cli.js                  # Interactive multi-env CLI installer (npx entrypoint)
+├── package.json                # Root bin & test runner (zero CLI dependencies)
+├── setup.js                    # Backward-compatible local setup wrapper
 ├── README.md                   # Official English documentation (GitHub)
 ├── README_IT.md                # Complete step-by-step Italian guide
 ├── LICENSE                     # MIT Open-Source License
@@ -68,23 +69,25 @@ SEO-and-Growth-Agent-Plugin/
     └── plugins/
         └── seo-growth-specialist/
             ├── plugin.json                 # Antigravity official plugin manifest
-            ├── package.json                # Internal plugin dependencies and scripts
-            ├── setup.js                    # Standalone setup script
+            ├── package.json                # MCP server dependencies & scripts
+            ├── setup.js                    # Standalone setup & --reconfigure script
             ├── runner.js                   # Lightweight hybrid zero-config MCP runner
             ├── credentials.json            # Unified credentials file (GSC + GA4 + PageSpeed) [GITIGNORED]
             ├── credentials.example.json    # Template backup for export
             ├── mcp_config.json             # 100% generic MCP configuration
+            ├── installer/                  # Modular wizard (env-detector, adapters, credentials, verify)
             ├── rules/
             │   └── AGENTS.md               # Persona, Role, and Data-Driven Principles
             ├── agents/
-            │   └── seo.md                  # Custom Agent & Subagent definition for the /agents menu
+            │   └── seo.md                  # Custom Agent & Subagent definition
             ├── server/                     # Native "seo-growth-tools" MCP Server (Pure Node.js)
             │   ├── index.js
             │   └── tools/ (suggest, indexnow, crawler, schema, serp, geo, community)
             ├── skills/
             │   └── seo-growth-specialist/  # Standard Operating Procedures & 4 Playbooks
             └── test/
-                └── suite.test.js           # Automated unit test suite (5 unit tests)
+                ├── suite.test.js           # MCP server unit test suite (6 unit tests)
+                └── installer.test.js       # Installer, adapters & E2E tests
 ```
 
 ---
@@ -109,42 +112,44 @@ The plugin includes comprehensive, production-tested reference playbooks:
 ## ⚡ Prerequisites
 
 Before installing, make sure you have:
-* **[Google Antigravity](https://antigravity.google)** installed and configured.
+* At least one supported AI environment installed: **[Google Antigravity](https://antigravity.google)**, **Claude Code**, or **OpenAI Codex CLI**.
 * **Node.js (>= 18.0.0)** and `npx` installed on your machine (`node -v`).
-* A Google Cloud Project with the free APIs enabled (see Step-by-Step guide below).
+* A Google Cloud Project with the free APIs enabled (the terminal wizard will walk you through this step-by-step).
 
 ---
 
-## 🚀 60-Second Quick Installation
+## 🚀 60-Second Interactive Installation (Recommended)
 
-### Option A: Project-Level Installation (Recommended for Teams)
-Install the plugin directly inside your repository so that every team member or agent in this project has access to it:
-
-```bash
-# From the root of your project:
-mkdir -p .agents/plugins/
-git clone https://github.com/CheckSim/SEO-and-Growth-Agent-Plugin.git .agents/plugins/seo-growth-specialist
-cd .agents/plugins/seo-growth-specialist
-npm run setup
-```
-
-### Option B: Global Installation (Available Across All Workspaces)
-Make the plugin available everywhere on your machine:
+Run the zero-dependency terminal installer directly from your project root (or any folder for global install) — **no manual `git clone` required**:
 
 ```bash
-mkdir -p ~/.gemini/config/plugins/
-git clone https://github.com/CheckSim/SEO-and-Growth-Agent-Plugin.git ~/.gemini/config/plugins/seo-growth-specialist
-cd ~/.gemini/config/plugins/seo-growth-specialist
-npm run setup
+npx github:CheckSim/SEO-and-Growth-Agent-Plugin
 ```
 
-> [!TIP]
-> **What does `npm run setup` do automatically?**
-> 1. Verifies the plugin's self-contained MCP configuration for native Antigravity discovery.
-> 2. Auto-generates `credentials.json` from `credentials.example.json` if not yet present.
-> 3. Sets correct execution permissions (`chmod 755`) for `runner.js`.
-> 4. Cleans up any legacy duplicate configurations to prevent dual server instances.
-> 5. Runs the automated test suite to ensure the environment is 100% operational.
+The interactive wizard will guide you through:
+1. **Language selection** (`English` / `Italiano`).
+2. **Environment auto-detection**: automatically detects **Google Antigravity**, **Claude Code**, and **OpenAI Codex CLI** on your machine and lets you pick one or multiple targets.
+3. **Installation scope**: choose between **Current project only** (`.agents/plugins/`, `.mcp.json`, `.codex/config.toml`) or **Global** (`~/.gemini/config/plugins/`, `~/.claude.json`, `~/.codex/config.toml`).
+4. **Guided Credentials Wizard**: drag & drop (or paste) your Google Cloud Service Account JSON, validate your numeric GA4 Property ID and PageSpeed API Key, optionally auto-generate an IndexNow key, and save `credentials.json` with `chmod 600`.
+5. **Live API Verification & Integrity Tests**: optionally runs live OAuth2/GSC/GA4/PageSpeed smoke checks plus the automated plugin test suite.
+
+### Useful CLI Flags & Local Clone Setup
+
+```bash
+# Non-interactive / targeted flags:
+npx github:CheckSim/SEO-and-Growth-Agent-Plugin --project --env=antigravity,claude --lang=en
+npx github:CheckSim/SEO-and-Growth-Agent-Plugin --global
+
+# Reconfigure or update credentials later:
+npx github:CheckSim/SEO-and-Growth-Agent-Plugin --reconfigure
+# Or from inside the installed plugin folder:
+npm run reconfigure
+
+# Or clone manually and run locally:
+git clone https://github.com/CheckSim/SEO-and-Growth-Agent-Plugin.git
+cd SEO-and-Growth-Agent-Plugin
+npm run setup
+```
 
 ---
 

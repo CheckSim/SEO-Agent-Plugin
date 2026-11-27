@@ -1,15 +1,22 @@
 {
   "name": "seo-and-growth-agent-plugin",
-  "version": "1.0.0",
-  "description": "Autonomous SEO & Growth Specialist Plugin for Google Antigravity",
-  "scripts": {
-    "setup": "node setup.js",
-    "test": "node .agents/plugins/seo-growth-specialist/test/suite.test.js"
+  "version": "1.1.0",
+  "description": "Interactive CLI Installer & Autonomous SEO & Growth Specialist Plugin for Antigravity, Claude Code, and Codex",
+  "bin": {
+    "seo-and-growth-agent-plugin": "./bin/cli.js"
   },
-  "dependencies": {
-    "mcp-server-gsc": "^0.1.0",
-    "mcp-ga4": "^0.1.0",
-    "pagespeed-insights-mcp": "^1.0.0"
+  "files": [
+    "bin/",
+    "setup.js",
+    ".agents/plugins/seo-growth-specialist/",
+    "README.md",
+    "README_IT.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "setup": "node bin/cli.js",
+    "reconfigure": "node bin/cli.js --reconfigure",
+    "test": "node .agents/plugins/seo-growth-specialist/test/suite.test.js && node .agents/plugins/seo-growth-specialist/test/installer.test.js"
   },
   "engines": {
     "node": ">=18.0.0"
