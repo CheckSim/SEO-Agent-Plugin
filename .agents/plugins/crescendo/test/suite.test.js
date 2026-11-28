@@ -13,7 +13,7 @@ const { validateJsonLdSchema } = require('../server/tools/schema');
 const { validateLlmsTxt } = require('../server/tools/geo');
 
 async function runTests() {
-  console.log('🧪 Avvio Test Suite SEO & Growth Specialist...\n');
+  console.log('🧪 Avvio Test Suite Crescendo...\n');
 
   // Test 1: Suggest Engine
   console.log('1. Test Google/Bing Suggest Engine...');
@@ -123,7 +123,7 @@ async function runTests() {
   const listResp = rpcResponses.find(r => r.id === 2);
   const callResp = rpcResponses.find(r => r.id === 3);
 
-  assert(initResp && initResp.result.serverInfo.name === 'seo-growth-suite', 'Server info must match');
+  assert(initResp && initResp.result.serverInfo.name === 'crescendo-tools', 'Server info must match');
   assert(listResp && listResp.result.tools.length >= 10, 'Must expose at least 10 tools');
   assert(callResp && callResp.result.content[0].text.includes('Markup JSON-LD valido'), 'Call must succeed');
 
@@ -133,8 +133,8 @@ async function runTests() {
   console.log('6. Test Plugin mcp_config.json Runner Resolution & Spawning...');
   const pluginConfigPath = path.resolve(__dirname, '../mcp_config.json');
   const pluginConfig = JSON.parse(fs.readFileSync(pluginConfigPath, 'utf8'));
-  const toolsConfig = pluginConfig.mcpServers['seo-growth-tools'];
-  assert(toolsConfig, 'seo-growth-tools must be declared in mcp_config.json');
+  const toolsConfig = pluginConfig.mcpServers['crescendo-tools'];
+  assert(toolsConfig, 'crescendo-tools must be declared in mcp_config.json');
 
   // Verify runner path exists relative to plugin dir
   const runnerRelative = toolsConfig.args[0];
@@ -150,7 +150,7 @@ async function runTests() {
   const gotInitPromise = new Promise((resolve) => {
     runnerProc.stdout.on('data', d => {
       const text = d.toString();
-      if (text.includes('seo-growth-suite')) {
+      if (text.includes('crescendo-tools')) {
         resolve(true);
       }
     });

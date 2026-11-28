@@ -14,11 +14,11 @@ const SERVER_SPECS = [
   ['google-search-console', 'gsc'],
   ['google-analytics', 'ga4'],
   ['pagespeed-insights', 'pagespeed'],
-  ['seo-growth-tools', 'tools']
+  ['crescendo-tools', 'tools']
 ];
 
-const MANAGED_TOML_BEGIN = '# BEGIN seo-growth-specialist MCP';
-const MANAGED_TOML_END = '# END seo-growth-specialist MCP';
+const MANAGED_TOML_BEGIN = '# BEGIN crescendo MCP';
+const MANAGED_TOML_END = '# END crescendo MCP';
 
 function buildMcpServersMap(runnerCmdPath) {
   const servers = {};
@@ -137,7 +137,7 @@ function resolveRunnerPathForProject(coreDir, projectRoot) {
 
 function applyEnvironmentAdapters({ selectedEnvs, scope, coreDir, projectRoot, homeDir = os.homedir() }) {
   const results = [];
-  const skillSrc = path.resolve(coreDir, 'skills', 'seo-growth-specialist');
+  const skillSrc = path.resolve(coreDir, 'skills', 'crescendo');
   const agentSrc = path.resolve(coreDir, 'agents', 'seo.md');
   const runnerAbs = path.resolve(coreDir, 'runner.js');
 
@@ -165,7 +165,7 @@ function applyEnvironmentAdapters({ selectedEnvs, scope, coreDir, projectRoot, h
       const claudeBase = scope === 'project'
         ? path.join(projectRoot, '.claude')
         : path.join(homeDir, '.claude');
-      const skillDest = path.join(claudeBase, 'skills', 'seo-growth-specialist');
+      const skillDest = path.join(claudeBase, 'skills', 'crescendo');
       if (fs.existsSync(skillSrc)) {
         copyDirFiltered(skillSrc, skillDest, { filter: false });
       }
@@ -193,8 +193,8 @@ function applyEnvironmentAdapters({ selectedEnvs, scope, coreDir, projectRoot, h
       fs.writeFileSync(codexConfigPath, updatedToml, 'utf8');
 
       const skillDest = scope === 'project'
-        ? path.join(projectRoot, '.agents', 'skills', 'seo-growth-specialist')
-        : path.join(homeDir, '.agents', 'skills', 'seo-growth-specialist');
+        ? path.join(projectRoot, '.agents', 'skills', 'crescendo')
+        : path.join(homeDir, '.agents', 'skills', 'crescendo');
       if (fs.existsSync(skillSrc)) {
         copyDirFiltered(skillSrc, skillDest, { filter: false });
       }

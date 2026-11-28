@@ -19,7 +19,7 @@ function fetchPage(targetUrl, followRedirects = true, maxRedirects = 5) {
 
         const req = client.get(currentUrl, {
           headers: {
-            'User-Agent': 'Mozilla/5.0 (compatible; SEOGrowthBot/1.0; +https://github.com/CheckSim/SEO-Agent-Plugin)',
+            'User-Agent': 'Mozilla/5.0 (compatible; CrescendoBot/1.0; +https://github.com/CheckSim/crescendo)',
             'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
           }
         }, (res) => {

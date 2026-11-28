@@ -104,12 +104,12 @@ function runInstallerTests() {
       }
     }, null, 2), 'utf8');
 
-    mergeJsonMcpConfig(mcpJsonPath, buildMcpServersMap('./.agents/plugins/seo-growth-specialist/runner.js'));
+    mergeJsonMcpConfig(mcpJsonPath, buildMcpServersMap('./.agents/plugins/crescendo/runner.js'));
     const mergedJson = JSON.parse(fs.readFileSync(mcpJsonPath, 'utf8'));
     assert.strictEqual(mergedJson.customField, 'keep-me');
     assert.ok(mergedJson.mcpServers['existing-server'], 'Existing MCP server must be preserved');
     assert.ok(mergedJson.mcpServers['google-search-console'], 'GSC server must be added');
-    assert.ok(mergedJson.mcpServers['seo-growth-tools'], 'seo-growth-tools must be added');
+    assert.ok(mergedJson.mcpServers['crescendo-tools'], 'crescendo-tools must be added');
 
     const initialToml = [
       'model = "o3"',
@@ -134,7 +134,7 @@ function runInstallerTests() {
       'Must replace legacy section without duplicates'
     );
 
-    const adaptedAgent = adaptAgentForClaude('---\nname: seo\ndescription: "Test"\nmainAgent: true\nplugins:\n  - seo-growth-specialist\n---\n\n# Body\n');
+    const adaptedAgent = adaptAgentForClaude('---\nname: seo\ndescription: "Test"\nmainAgent: true\nplugins:\n  - crescendo\n---\n\n# Body\n');
     assert.ok(adaptedAgent.includes('name: seo'));
     assert.ok(!adaptedAgent.includes('mainAgent:'));
     assert.ok(adaptedAgent.includes('# Body'));
@@ -163,7 +163,7 @@ function runInstallerTests() {
 
     assert.strictEqual(cliRes.status, 0, `CLI exited with ${cliRes.status}:\n${cliRes.stdout}\n${cliRes.stderr}`);
 
-    const installedPluginDir = path.join(e2eProjDir, '.agents', 'plugins', 'seo-growth-specialist');
+    const installedPluginDir = path.join(e2eProjDir, '.agents', 'plugins', 'crescendo');
     assert.ok(fs.existsSync(path.join(installedPluginDir, 'plugin.json')), 'plugin.json copied');
     assert.ok(fs.existsSync(path.join(installedPluginDir, 'runner.js')), 'runner.js copied');
     assert.ok(fs.existsSync(path.join(installedPluginDir, 'mcp_config.json')), 'mcp_config.json generated');
@@ -175,12 +175,12 @@ function runInstallerTests() {
 
     // Verify Claude Code files
     assert.ok(fs.existsSync(path.join(e2eProjDir, '.mcp.json')), '.mcp.json created');
-    assert.ok(fs.existsSync(path.join(e2eProjDir, '.claude', 'skills', 'seo-growth-specialist', 'SKILL.md')), 'Claude skill copied');
+    assert.ok(fs.existsSync(path.join(e2eProjDir, '.claude', 'skills', 'crescendo', 'SKILL.md')), 'Claude skill copied');
     assert.ok(fs.existsSync(path.join(e2eProjDir, '.claude', 'agents', 'seo.md')), 'Claude agent created');
 
     // Verify Codex CLI files
     assert.ok(fs.existsSync(path.join(e2eProjDir, '.codex', 'config.toml')), '.codex/config.toml created');
-    assert.ok(fs.existsSync(path.join(e2eProjDir, '.agents', 'skills', 'seo-growth-specialist', 'SKILL.md')), 'Codex skill copied');
+    assert.ok(fs.existsSync(path.join(e2eProjDir, '.agents', 'skills', 'crescendo', 'SKILL.md')), 'Codex skill copied');
 
     console.log('   ✅ OK: installazione E2E multi-ambiente completata e isolata.');
   } finally {

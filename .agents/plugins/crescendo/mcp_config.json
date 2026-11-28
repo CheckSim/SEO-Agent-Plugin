@@ -21,7 +21,7 @@
         "pagespeed"
       ]
     },
-    "seo-growth-tools": {
+    "crescendo-tools": {
       "command": "node",
       "args": [
         "./runner.js",

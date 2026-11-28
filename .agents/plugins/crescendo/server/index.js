@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SEO & Growth Specialist - Master MCP Server
+ * Crescendo - Master MCP Server
  * Fast, Native, Zero-Dependency Multi-Tool MCP Server (JSON-RPC 2.0 Stdio)
  */
 
@@ -256,7 +256,7 @@ rl.on('line', async (line) => {
             tools: {}
           },
           serverInfo: {
-            name: 'seo-growth-suite',
+            name: 'crescendo-tools',
             version: '1.0.0'
           }
         }

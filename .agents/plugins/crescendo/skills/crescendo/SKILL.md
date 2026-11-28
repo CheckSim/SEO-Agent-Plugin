@@ -1,10 +1,10 @@
 ---
-name: seo-growth-specialist
+name: crescendo
 description: >-
   Analyzes organic growth, on-page/technical SEO, performance on Google Search Console, Google Analytics 4, and PageSpeed Insights, providing zero-budget strategies, quick wins, optimizations, and actionable growth ideas for any website.
 ---
 
-# SEO & Growth Specialist Skill
+# Crescendo Skill
 
 This skill guides the agent through in-depth organic growth audits, technical SEO enhancements, and conversion rate optimization for any website, leveraging built-in MCP servers (**Google Search Console**, **Google Analytics 4**, **Google PageSpeed Insights**) and zero-budget growth engineering best practices.
 
@@ -69,7 +69,7 @@ graph TD
 * `pagespeed_compare_pages`: comparative benchmarking (mobile vs desktop, or between landing pages).
 * `pagespeed_analyze_batch`: batch analysis across multiple key URLs.
 
-### 4. Omnicomprehensive SEO & Growth Suite (`seo-growth-tools`)
+### 4. Omnicomprehensive SEO & Growth Suite (`crescendo-tools`)
 * `google_suggest_keyword_tree`: generate deep keyword intent trees using Google and Bing Suggest with question/commercial modifiers (100% free, zero key).
 * `crawl_site_sitemap`: crawl full `sitemap.xml` monitoring HTTP status codes (200, 301, 404, 500) and broken links.
 * `audit_page_technical`: live on-page audit (title, description, canonical, robots, H1-H3, missing alt, OpenGraph, JSON-LD schemas).

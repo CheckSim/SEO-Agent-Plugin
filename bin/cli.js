@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * SEO & Growth Specialist — Multi-Environment Terminal Installer & Credential Wizard
- * Supports remote execution via `npx github:CheckSim/SEO-and-Growth-Agent-Plugin`
+ * Crescendo — Multi-Environment Terminal Installer & Credential Wizard
+ * Supports remote execution via `npx github:CheckSim/crescendo`
  * and local setup via `npm run setup`.
  */
 
@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-const SOURCE_PLUGIN_DIR = path.resolve(__dirname, '../.agents/plugins/seo-growth-specialist');
+const SOURCE_PLUGIN_DIR = path.resolve(__dirname, '../.agents/plugins/crescendo');
 const REPO_ROOT_DIR = path.resolve(__dirname, '..');
 
 const ui = require(path.join(SOURCE_PLUGIN_DIR, 'installer/ui'));
@@ -63,10 +63,10 @@ function parseArgs(argv) {
 
 function printHelp() {
   console.log(`
-SEO & Growth Specialist — Terminal Installer & Credential Wizard
+Crescendo — Terminal Installer & Credential Wizard
 
 Usage:
-  npx github:CheckSim/SEO-and-Growth-Agent-Plugin [options]
+  npx github:CheckSim/crescendo [options]
   npm run setup -- [options]
 
 Options:
@@ -85,9 +85,9 @@ Options:
 
 function getGlobalCoreDir(selectedEnvs, homeDir = os.homedir()) {
   if (selectedEnvs.includes('antigravity')) {
-    return path.join(homeDir, '.gemini', 'config', 'plugins', 'seo-growth-specialist');
+    return path.join(homeDir, '.gemini', 'config', 'plugins', 'crescendo');
   }
-  return path.join(homeDir, '.seo-growth-specialist');
+  return path.join(homeDir, '.crescendo');
 }
 
 function parseEnvFlag(envFlag, allEnvs) {
@@ -198,13 +198,13 @@ async function resolveTargetDestination(args, prompter, m, selectedEnvs, cwd, ho
   if (args.project) {
     return {
       scope: 'project',
-      coreDir: path.join(cwd, '.agents', 'plugins', 'seo-growth-specialist'),
+      coreDir: path.join(cwd, '.agents', 'plugins', 'crescendo'),
       projectRoot: cwd
     };
   }
 
   const globalDir = getGlobalCoreDir(selectedEnvs, homeDir);
-  const projectDir = path.join(cwd, '.agents', 'plugins', 'seo-growth-specialist');
+  const projectDir = path.join(cwd, '.agents', 'plugins', 'crescendo');
 
   const options = isRunningInRepo
     ? [
@@ -247,7 +247,7 @@ async function resolveTargetDestination(args, prompter, m, selectedEnvs, cwd, ho
     if (choice === 'other_project') {
       return {
         scope: 'project',
-        coreDir: path.join(targetBase, '.agents', 'plugins', 'seo-growth-specialist'),
+        coreDir: path.join(targetBase, '.agents', 'plugins', 'crescendo'),
         projectRoot: targetBase
       };
     }
@@ -264,11 +264,11 @@ async function resolveReconfigureTarget(args, prompter, m, cwd, homeDir) {
     return path.resolve(ui.cleanDraggedPath(args.dir, homeDir));
   }
   if (args.project) {
-    return path.join(cwd, '.agents', 'plugins', 'seo-growth-specialist');
+    return path.join(cwd, '.agents', 'plugins', 'crescendo');
   }
   if (args.global) {
-    const agyDir = path.join(homeDir, '.gemini', 'config', 'plugins', 'seo-growth-specialist');
-    const altDir = path.join(homeDir, '.seo-growth-specialist');
+    const agyDir = path.join(homeDir, '.gemini', 'config', 'plugins', 'crescendo');
+    const altDir = path.join(homeDir, '.crescendo');
     if (fs.existsSync(path.join(altDir, 'runner.js')) && !fs.existsSync(path.join(agyDir, 'runner.js'))) {
       return altDir;
     }
@@ -276,9 +276,9 @@ async function resolveReconfigureTarget(args, prompter, m, cwd, homeDir) {
   }
 
   const candidates = Array.from(new Set([
-    path.join(cwd, '.agents', 'plugins', 'seo-growth-specialist'),
-    path.join(homeDir, '.gemini', 'config', 'plugins', 'seo-growth-specialist'),
-    path.join(homeDir, '.seo-growth-specialist'),
+    path.join(cwd, '.agents', 'plugins', 'crescendo'),
+    path.join(homeDir, '.gemini', 'config', 'plugins', 'crescendo'),
+    path.join(homeDir, '.crescendo'),
     SOURCE_PLUGIN_DIR
   ])).filter(dir => fs.existsSync(path.join(dir, 'runner.js')));
 

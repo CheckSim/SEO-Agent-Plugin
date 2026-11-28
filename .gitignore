@@ -13,7 +13,7 @@ credentials.json
 # 2. Configurazione MCP Locale di Runtime (Evita conflitti con server terzi)
 # ==============================================================================
 # Il template ufficiale del plugin è custodito dentro:
-# .agents/plugins/seo-growth-specialist/mcp_config.json (tracciato)
+# .agents/plugins/crescendo/mcp_config.json (tracciato)
 # Il file root viene generato/fuso localmente da setup.js e non va committato:
 .agents/mcp_config.json
 

@@ -54,7 +54,7 @@ function ensureMcpConfig(pluginDir) {
       'google-search-console': { command: 'node', args: ['./runner.js', 'gsc'] },
       'google-analytics': { command: 'node', args: ['./runner.js', 'ga4'] },
       'pagespeed-insights': { command: 'node', args: ['./runner.js', 'pagespeed'] },
-      'seo-growth-tools': { command: 'node', args: ['./runner.js', 'tools'] }
+      'crescendo-tools': { command: 'node', args: ['./runner.js', 'tools'] }
     }
   };
   fs.writeFileSync(pluginMcpConfig, JSON.stringify(selfContainedConfig, null, 2) + '\n', 'utf8');
@@ -72,10 +72,10 @@ function cleanupLegacyRootConfig(projectRoot) {
     const data = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
     if (!data.mcpServers) return null;
 
-    const legacyKeys = ['google-search-console', 'google-analytics', 'pagespeed-insights', 'seo-growth-tools'];
+    const legacyKeys = ['google-search-console', 'google-analytics', 'pagespeed-insights', 'crescendo-tools', 'seo-growth-tools'];
     let changed = false;
     for (const k of legacyKeys) {
-      if (data.mcpServers[k] && Array.isArray(data.mcpServers[k].args) && data.mcpServers[k].args.some(a => String(a).includes('seo-growth-specialist'))) {
+      if (data.mcpServers[k] && Array.isArray(data.mcpServers[k].args) && data.mcpServers[k].args.some(a => String(a).includes('crescendo') || String(a).includes('seo-growth-specialist'))) {
         delete data.mcpServers[k];
         changed = true;
       }
@@ -135,19 +135,19 @@ function needsGitignoreRule(projectRoot) {
     '*/credentials.json',
     '**/credentials.json',
     '**/.agents/**/credentials.json',
-    '.agents/plugins/seo-growth-specialist/credentials.json'
+    '.agents/plugins/crescendo/credentials.json'
   ];
   return !lines.some(line => coveredPatterns.includes(line));
 }
 
-function addGitignoreRule(projectRoot, rule = '.agents/plugins/seo-growth-specialist/credentials.json') {
+function addGitignoreRule(projectRoot, rule = '.agents/plugins/crescendo/credentials.json') {
   const gitignorePath = path.join(projectRoot, '.gitignore');
   let existing = '';
   if (fs.existsSync(gitignorePath)) {
     existing = fs.readFileSync(gitignorePath, 'utf8');
   }
   const prefix = existing && !existing.endsWith('\n') ? '\n' : '';
-  const addition = `${prefix}# SEO & Growth Specialist secrets\n${rule}\n`;
+  const addition = `${prefix}# Crescendo secrets\n${rule}\n`;
   fs.writeFileSync(gitignorePath, existing + addition, 'utf8');
   return gitignorePath;
 }

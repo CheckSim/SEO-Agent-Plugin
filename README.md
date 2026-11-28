@@ -1,4 +1,4 @@
-# 🚀 SEO & Growth Specialist — Autonomous AI Agent Plugin & MCP Suite
+# 🚀 Crescendo — Autonomous SEO, GEO & Organic Growth Agent Suite
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![AI Agents](https://img.shields.io/badge/AI%20Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-blue.svg)](#)
@@ -6,13 +6,13 @@
 [![Zero Budget](https://img.shields.io/badge/Strategy-Zero--Budget--Growth-brightgreen.svg)](#)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-339933.svg)](https://nodejs.org)
 
-The **SEO & Growth Specialist** is an autonomous, production-ready AI agent plugin and MCP suite (compatible with **Google Antigravity**, **Claude Code**, and **OpenAI Codex CLI**) that turns your AI assistant into a senior technical SEO, content optimization, growth hacking, and Core Web Vitals performance consultant with **zero advertising budget required**.
+**Crescendo** is an autonomous, production-ready AI agent plugin and MCP suite (compatible with **Google Antigravity**, **Claude Code**, and **OpenAI Codex CLI**) that turns your AI assistant into a senior technical SEO, GEO, content optimization, organic growth, and Core Web Vitals performance consultant with **zero advertising budget required**.
 
 By leveraging 4 Model Context Protocol (MCP) servers, the agent inspects real production data and provides full-funnel organic growth execution:
 1. **Google Search Console** (`google-search-console`): Real search queries, impressions, CTR, average positions, sitemaps, and URL indexing inspection.
 2. **Google Analytics 4** (`google-analytics`): Sessions, user acquisition channels (organic, direct, referral, social), conversions, and custom events.
 3. **Google PageSpeed Insights** (`pagespeed-insights`): Core Web Vitals (LCP, CLS, INP, FCP) and mobile/desktop performance diagnostics.
-4. **All-in-One Growth & Technical Suite** (`seo-growth-tools`):
+4. **All-in-One Growth & Technical Suite** (`crescendo-tools`):
    - **Google & Bing Suggest**: Unlimited long-tail keyword trees & search intent mapping (100% free, zero key).
    - **Live Site Crawler & Page Auditor**: Sitemap HTTP status codes, broken links (404), H1-H3 structure, meta tags, and canonicals.
    - **Schema.org JSON-LD Validator**: Offline schema syntax and Google Rich Snippet validator.
@@ -57,7 +57,7 @@ graph TD
 ## 📁 Plugin Architecture
 
 ```text
-SEO-and-Growth-Agent-Plugin/
+crescendo/
 ├── bin/
 │   └── cli.js                  # Interactive multi-env CLI installer (npx entrypoint)
 ├── package.json                # Root bin & test runner (zero CLI dependencies)
@@ -67,7 +67,7 @@ SEO-and-Growth-Agent-Plugin/
 ├── LICENSE                     # MIT Open-Source License
 └── .agents/
     └── plugins/
-        └── seo-growth-specialist/
+        └── crescendo/
             ├── plugin.json                 # Antigravity official plugin manifest
             ├── package.json                # MCP server dependencies & scripts
             ├── setup.js                    # Standalone setup & --reconfigure script
@@ -80,11 +80,11 @@ SEO-and-Growth-Agent-Plugin/
             │   └── AGENTS.md               # Persona, Role, and Data-Driven Principles
             ├── agents/
             │   └── seo.md                  # Custom Agent & Subagent definition
-            ├── server/                     # Native "seo-growth-tools" MCP Server (Pure Node.js)
+            ├── server/                     # Native "crescendo-tools" MCP Server (Pure Node.js)
             │   ├── index.js
             │   └── tools/ (suggest, indexnow, crawler, schema, serp, geo, community)
             ├── skills/
-            │   └── seo-growth-specialist/  # Standard Operating Procedures & 4 Playbooks
+            │   └── crescendo/              # Standard Operating Procedures & 4 Playbooks
             └── test/
                 ├── suite.test.js           # MCP server unit test suite (6 unit tests)
                 └── installer.test.js       # Installer, adapters & E2E tests
@@ -96,15 +96,15 @@ SEO-and-Growth-Agent-Plugin/
 
 The plugin includes comprehensive, production-tested reference playbooks:
 
-1. **[Programmatic SEO Playbook](./.agents/plugins/seo-growth-specialist/skills/seo-growth-specialist/references/programmatic_seo_playbook.md)**:
+1. **[Programmatic SEO Playbook](./.agents/plugins/crescendo/skills/crescendo/references/programmatic_seo_playbook.md)**:
    - Covers 4 business archetypes: *Directory / Aggregators*, *E-Commerce & Marketplaces*, *SaaS & Software Tools*, and *Local Business & Lead Gen*.
    - Includes URL structures, anti-thin-content architecture, dynamic FAQ blocks, and Schema.org JSON-LD blueprints.
-2. **[GEO & AI Search Optimization Guide](./.agents/plugins/seo-growth-specialist/skills/seo-growth-specialist/references/geo_ai_optimization.md)**:
+2. **[GEO & AI Search Optimization Guide](./.agents/plugins/crescendo/skills/crescendo/references/geo_ai_optimization.md)**:
    - Universal specification and template for `llms.txt` and `llms-full.txt`.
    - Strategies to get quoted as a primary source in **ChatGPT Search**, **Perplexity AI**, **Google Gemini AI Overviews**, and **Microsoft Copilot**.
-3. **[Zero-Budget Growth Experiments Backlog](./.agents/plugins/seo-growth-specialist/skills/seo-growth-specialist/references/growth_experiments_backlog.md)**:
+3. **[Zero-Budget Growth Experiments Backlog](./.agents/plugins/crescendo/skills/crescendo/references/growth_experiments_backlog.md)**:
    - 6 actionable experiments prioritized using the **ICE Framework** (Impact, Confidence, Ease): Free tool/calculator magnets, viral URL sharing loops, SERP pixel maximizers (FAQPage), embeddable widgets, community-first distribution.
-4. **[Free Tools & Diagnostics Stack](./.agents/plugins/seo-growth-specialist/skills/seo-growth-specialist/references/free_tools_stack.md)**:
+4. **[Free Tools & Diagnostics Stack](./.agents/plugins/crescendo/skills/crescendo/references/free_tools_stack.md)**:
    - Curated list of 100% free tools for keyword discovery, intent research, technical auditing, and Schema validation.
 
 ---
@@ -123,7 +123,7 @@ Before installing, make sure you have:
 Run the zero-dependency terminal installer directly from your project root (or any folder for global install) — **no manual `git clone` required**:
 
 ```bash
-npx github:CheckSim/SEO-and-Growth-Agent-Plugin
+npx github:CheckSim/crescendo
 ```
 
 The interactive wizard will guide you through:
@@ -137,17 +137,17 @@ The interactive wizard will guide you through:
 
 ```bash
 # Non-interactive / targeted flags:
-npx github:CheckSim/SEO-and-Growth-Agent-Plugin --project --env=antigravity,claude --lang=en
-npx github:CheckSim/SEO-and-Growth-Agent-Plugin --global
+npx github:CheckSim/crescendo --project --env=antigravity,claude --lang=en
+npx github:CheckSim/crescendo --global
 
 # Reconfigure or update credentials later:
-npx github:CheckSim/SEO-and-Growth-Agent-Plugin --reconfigure
+npx github:CheckSim/crescendo --reconfigure
 # Or from inside the installed plugin folder:
 npm run reconfigure
 
 # Or clone manually and run locally:
-git clone https://github.com/CheckSim/SEO-and-Growth-Agent-Plugin.git
-cd SEO-and-Growth-Agent-Plugin
+git clone https://github.com/CheckSim/crescendo.git
+cd crescendo
 npm run setup
 ```
 
@@ -216,8 +216,8 @@ Follow these 4 simple steps to connect Google Search Console, Google Analytics 4
 ### Step 4: Configure the Unified `credentials.json` File
 
 1. If you already ran `npm run setup`, `credentials.json` has already been generated from the template. Otherwise, place or duplicate the file inside the plugin folder:
-   - For project installation: `.agents/plugins/seo-growth-specialist/credentials.json`
-   - For global installation: `~/.gemini/config/plugins/seo-growth-specialist/credentials.json`
+   - For project installation: `.agents/plugins/crescendo/credentials.json`
+   - For global installation: `~/.gemini/config/plugins/crescendo/credentials.json`
 2. Open `credentials.json` with your code editor, paste your Google Cloud Service Account credentials, and **fill in the two extra fields at the bottom**:
    - `"ga4_property_id"`: your 9-digit GA4 ID (e.g., `"123456789"`).
    - `"google_api_key"`: your Google Cloud API Key (e.g., `"AIzaSy..."`).

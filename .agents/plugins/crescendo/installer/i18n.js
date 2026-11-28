@@ -4,7 +4,7 @@
 
 const MESSAGES = {
   it: {
-    bannerTitle: '🚀 SEO & Growth Specialist — Installer & Setup Wizard',
+    bannerTitle: '🚀 Crescendo — Installer & Setup Wizard',
     bannerSubtitle: 'Installazione multi-ambiente e configurazione guidata credenziali',
     reconfigureSubtitle: 'Riconfigurazione credenziali e verifica plugin',
 
@@ -139,7 +139,7 @@ const MESSAGES = {
   },
 
   en: {
-    bannerTitle: '🚀 SEO & Growth Specialist — Installer & Setup Wizard',
+    bannerTitle: '🚀 Crescendo — Installer & Setup Wizard',
     bannerSubtitle: 'Multi-environment installation and guided credentials setup',
     reconfigureSubtitle: 'Credentials reconfiguration and plugin verification',
 

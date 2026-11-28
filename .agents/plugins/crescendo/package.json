@@ -1,7 +1,7 @@
 {
-  "name": "seo-growth-specialist",
+  "name": "crescendo-plugin",
   "version": "1.1.0",
-  "description": "Autonomous SEO & Growth Specialist Plugin for Antigravity, Claude Code, and Codex",
+  "description": "Crescendo — Autonomous SEO, GEO & Organic Growth Plugin for Antigravity, Claude Code, and Codex",
   "main": "runner.js",
   "scripts": {
     "setup": "node setup.js",

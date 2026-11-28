@@ -1,14 +1,14 @@
 {
-  "name": "seo-and-growth-agent-plugin",
+  "name": "crescendo",
   "version": "1.1.0",
-  "description": "Interactive CLI Installer & Autonomous SEO & Growth Specialist Plugin for Antigravity, Claude Code, and Codex",
+  "description": "Crescendo — Interactive CLI Installer & Autonomous SEO, GEO & Organic Growth Agent Suite for Antigravity, Claude Code, and Codex",
   "bin": {
-    "seo-and-growth-agent-plugin": "./bin/cli.js"
+    "crescendo": "./bin/cli.js"
   },
   "files": [
     "bin/",
     "setup.js",
-    ".agents/plugins/seo-growth-specialist/",
+    ".agents/plugins/crescendo/",
     "README.md",
     "README_IT.md",
     "LICENSE"
@@ -16,7 +16,7 @@
   "scripts": {
     "setup": "node bin/cli.js",
     "reconfigure": "node bin/cli.js --reconfigure",
-    "test": "node .agents/plugins/seo-growth-specialist/test/suite.test.js && node .agents/plugins/seo-growth-specialist/test/installer.test.js"
+    "test": "node .agents/plugins/crescendo/test/suite.test.js && node .agents/plugins/crescendo/test/installer.test.js"
   },
   "engines": {
     "node": ">=18.0.0"

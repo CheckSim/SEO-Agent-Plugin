@@ -1,4 +1,4 @@
-# 🚀 SEO & Growth Specialist — Plugin Autonomo & Suite MCP per Agenti AI
+# 🚀 Crescendo — Suite Autonoma per SEO, GEO & Crescita Organica
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![AI Agents](https://img.shields.io/badge/AI%20Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-blue.svg)](#)
@@ -6,13 +6,13 @@
 [![Zero Budget](https://img.shields.io/badge/Strategia-Zero--Budget--Growth-brightgreen.svg)](#)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-339933.svg)](https://nodejs.org)
 
-Il **SEO & Growth Specialist** è un plugin autonomo e pronto all'uso (compatibile con **Google Antigravity**, **Claude Code** e **OpenAI Codex CLI**) che trasforma il tuo assistente AI in un consulente senior di SEO tecnica, ottimizzazione dei contenuti, growth hacking e monitoraggio delle performance Core Web Vitals a **costo zero (zero budget ADV)**.
+**Crescendo** è un plugin autonomo e pronto all'uso (compatibile con **Google Antigravity**, **Claude Code** e **OpenAI Codex CLI**) che trasforma il tuo assistente AI in un consulente senior di SEO tecnica, GEO, ottimizzazione dei contenuti, crescita organica e monitoraggio delle performance Core Web Vitals a **costo zero (zero budget ADV)**.
 
 Grazie all'integrazione di 4 server MCP (Model Context Protocol), l'agente analizza dati reali e copre l'intero funnel di crescita organica:
 1. **Google Search Console** (`google-search-console`): Query reali digitate dagli utenti, impression, click, CTR, posizionamenti medi, sitemap e stato di indicizzazione.
 2. **Google Analytics 4** (`google-analytics`): Sessioni, canali di acquisizione (organico, direct, referral, social), conversioni ed eventi personalizzati.
 3. **Google PageSpeed Insights** (`pagespeed-insights`): Core Web Vitals (LCP, CLS, INP, FCP) e diagnosi prestazionale mobile/desktop.
-4. **All-in-One Growth & Technical Suite** (`seo-growth-tools`):
+4. **All-in-One Growth & Technical Suite** (`crescendo-tools`):
    - **Google & Bing Suggest**: Espansione di keyword ad albero e intent cluster illimitati (100% gratuito, zero chiavi).
    - **Live Site Crawler & Page Auditor**: Verifica codici HTTP da sitemap, broken links (404), struttura H1-H3, meta tag e canonical.
    - **Schema.org JSON-LD Validator**: Validazione offline di sintassi e idoneità ai Google Rich Snippet.
@@ -55,7 +55,7 @@ graph TD
 ## 📁 Struttura del Plugin
 
 ```text
-SEO-and-Growth-Agent-Plugin/
+crescendo/
 ├── bin/
 │   └── cli.js                  # Installer CLI interattivo multi-ambiente (entrypoint npx)
 ├── package.json                # Gestione bin & test root (zero dipendenze CLI)
@@ -65,7 +65,7 @@ SEO-and-Growth-Agent-Plugin/
 ├── LICENSE                     # Licenza open-source MIT
 └── .agents/
     └── plugins/
-        └── seo-growth-specialist/
+        └── crescendo/
             ├── plugin.json                 # Manifest formale del plugin per Antigravity
             ├── package.json                # Dipendenze MCP e script interni del plugin
             ├── setup.js                    # Script standalone per setup e --reconfigure
@@ -78,11 +78,11 @@ SEO-and-Growth-Agent-Plugin/
             │   └── AGENTS.md               # Definizione del Ruolo, Persona e Principi Data-Driven
             ├── agents/
             │   └── seo.md                  # Definizione Custom Agent & Subagent
-            ├── server/                     # MCP Server nativo "seo-growth-tools" (Node.js puro)
+            ├── server/                     # MCP Server nativo "crescendo-tools" (Node.js puro)
             │   ├── index.js
             │   └── tools/ (suggest, indexnow, crawler, schema, serp, geo, community)
             ├── skills/
-            │   └── seo-growth-specialist/  # Procedure Operative Standard & 4 Playbook
+            │   └── crescendo/              # Procedure Operative Standard & 4 Playbook
             └── test/
                 ├── suite.test.js           # Suite di test unitari server MCP (6 test)
                 └── installer.test.js       # Suite di test installer, adapter e E2E
@@ -94,15 +94,15 @@ SEO-and-Growth-Agent-Plugin/
 
 Il plugin include guide strategiche di riferimento immediatamente consultabili dall'agente:
 
-1. **[Playbook Programmatic SEO](./.agents/plugins/seo-growth-specialist/skills/seo-growth-specialist/references/programmatic_seo_playbook.md)**:
+1. **[Playbook Programmatic SEO](./.agents/plugins/crescendo/skills/crescendo/references/programmatic_seo_playbook.md)**:
    - Copre 4 grandi archetipi di business: *Directory & Comparatori*, *E-Commerce & Marketplace*, *SaaS & Web App*, e *Local Business & Lead Gen*.
    - Architettura URL, prevenzione del thin content, FAQ dinamiche e blueprint Schema.org JSON-LD.
-2. **[Guida GEO & AI Search Optimization](./.agents/plugins/seo-growth-specialist/skills/seo-growth-specialist/references/geo_ai_optimization.md)**:
+2. **[Guida GEO & AI Search Optimization](./.agents/plugins/crescendo/skills/crescendo/references/geo_ai_optimization.md)**:
    - Standard universale per la creazione e manutenzione di `llms.txt` e `llms-full.txt`.
    - Tecniche di densità informativa per essere citati come fonte primaria da **ChatGPT Search**, **Perplexity**, **Google Gemini AI Overviews** e **Copilot**.
-3. **[Backlog Esperimenti di Crescita a Costo Zero](./.agents/plugins/seo-growth-specialist/skills/seo-growth-specialist/references/growth_experiments_backlog.md)**:
+3. **[Backlog Esperimenti di Crescita a Costo Zero](./.agents/plugins/crescendo/skills/crescendo/references/growth_experiments_backlog.md)**:
    - 6 esperimenti prioritizzati con il framework **ICE** (Impatto, Confidenza, Facilità): calcolatori gratuiti, viral loop di condivisione URL, rich snippet FAQ, widget embeddabili e community distribution.
-4. **[Stack di Strumenti Gratuiti](./.agents/plugins/seo-growth-specialist/skills/seo-growth-specialist/references/free_tools_stack.md)**:
+4. **[Stack di Strumenti Gratuiti](./.agents/plugins/crescendo/skills/crescendo/references/free_tools_stack.md)**:
    - Selezione dei migliori tool a costo zero per keyword discovery, crawling e validazione dati strutturati.
 
 ---
@@ -121,7 +121,7 @@ Prima di iniziare, assicurati di avere:
 Lancia l'installer interattivo direttamente dalla root del tuo progetto (o da qualsiasi cartella per l'installazione globale) — **senza `git clone` manuale**:
 
 ```bash
-npx github:CheckSim/SEO-and-Growth-Agent-Plugin
+npx github:CheckSim/crescendo
 ```
 
 Il wizard da terminale ti guiderà passo-passo:
@@ -135,17 +135,17 @@ Il wizard da terminale ti guiderà passo-passo:
 
 ```bash
 # Avvio con flag diretti:
-npx github:CheckSim/SEO-and-Growth-Agent-Plugin --project --env=antigravity,claude --lang=it
-npx github:CheckSim/SEO-and-Growth-Agent-Plugin --global
+npx github:CheckSim/crescendo --project --env=antigravity,claude --lang=it
+npx github:CheckSim/crescendo --global
 
 # Riconfigurare o aggiornare le credenziali in seguito:
-npx github:CheckSim/SEO-and-Growth-Agent-Plugin --reconfigure
+npx github:CheckSim/crescendo --reconfigure
 # Oppure dalla cartella del plugin installato:
 npm run reconfigure
 
 # In alternativa, dopo git clone manuale:
-git clone https://github.com/CheckSim/SEO-and-Growth-Agent-Plugin.git
-cd SEO-and-Growth-Agent-Plugin
+git clone https://github.com/CheckSim/crescendo.git
+cd crescendo
 npm run setup
 ```
 
@@ -214,8 +214,8 @@ Segui questi 4 semplici passaggi per collegare Search Console, GA4 e PageSpeed i
 ### Passo 4: Configurazione del File Unico `credentials.json`
 
 1. Se hai già eseguito `npm run setup`, il file `credentials.json` è già stato creato per te a partire dal template. Altrimenti, posiziona o copia il file dentro la cartella del plugin:
-   - Per installazione nel progetto: `.agents/plugins/seo-growth-specialist/credentials.json`
-   - Per installazione globale: `~/.gemini/config/plugins/seo-growth-specialist/credentials.json`
+   - Per installazione nel progetto: `.agents/plugins/crescendo/credentials.json`
+   - Per installazione globale: `~/.gemini/config/plugins/crescendo/credentials.json`
 2. Apri `credentials.json` con un editor di testo, incolla la chiave Service Account scaricata da Google Cloud e **aggiungi in fondo i due campi extra**:
    - `"ga4_property_id"`: con il tuo ID numerico di GA4 (es. `"123456789"`).
    - `"google_api_key"`: con la tua API Key (es. `"AIzaSy..."`).
