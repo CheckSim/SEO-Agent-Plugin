@@ -1,12 +1,12 @@
-# 🚀 SEO & Growth Specialist — Google Antigravity Plugin
+# 🚀 SEO & Growth Specialist — Autonomous AI Agent Plugin & MCP Suite
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Antigravity Plugin](https://img.shields.io/badge/Antigravity-Plugin-blue.svg)](https://antigravity.google)
+[![AI Agents](https://img.shields.io/badge/AI%20Agents-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-blue.svg)](#)
 [![MCP Protocol](https://img.shields.io/badge/MCP-Protocol-green.svg)](https://modelcontextprotocol.io)
 [![Zero Budget](https://img.shields.io/badge/Strategy-Zero--Budget--Growth-brightgreen.svg)](#)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-339933.svg)](https://nodejs.org)
 
-The **SEO & Growth Specialist** is an autonomous, production-ready plugin for **Google Antigravity** that turns your AI assistant into a senior technical SEO, content optimization, growth hacking, and Core Web Vitals performance consultant with **zero advertising budget required**.
+The **SEO & Growth Specialist** is an autonomous, production-ready AI agent plugin and MCP suite (compatible with **Google Antigravity**, **Claude Code**, and **OpenAI Codex CLI**) that turns your AI assistant into a senior technical SEO, content optimization, growth hacking, and Core Web Vitals performance consultant with **zero advertising budget required**.
 
 By leveraging 4 Model Context Protocol (MCP) servers, the agent inspects real production data and provides full-funnel organic growth execution:
 1. **Google Search Console** (`google-search-console`): Real search queries, impressions, CTR, average positions, sitemaps, and URL indexing inspection.
