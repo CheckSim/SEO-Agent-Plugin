@@ -8,6 +8,68 @@
 
 **Crescendo** is an autonomous, production-ready AI agent plugin and MCP suite (compatible with **Google Antigravity**, **Claude Code**, and **OpenAI Codex CLI**) that turns your AI assistant into a senior technical SEO, GEO, content optimization, organic growth, and Core Web Vitals performance consultant with **zero advertising budget required**.
 
+> 🇮🇹 *Per la guida completa in lingua italiana, consulta [README_IT.md](./README_IT.md).*
+
+---
+
+## 📑 Table of Contents
+
+* [⚡ Quick Start (60-Second Install)](#-quick-start-60-second-install)
+* [🧩 What's Included (4 MCP Servers)](#-whats-included-4-mcp-servers)
+* [🧠 How It Works: Intelligent Auto-Discovery](#-how-it-works-intelligent-auto-discovery)
+* [📁 Plugin Architecture](#-plugin-architecture)
+* [📚 4 Built-In Specialized Playbooks](#-4-built-in-specialized-playbooks)
+* [🛠️ Step-by-Step Credentials Setup from Scratch](#-step-by-step-credentials-setup-from-scratch)
+* [💬 Natural Language Prompt Examples](#-natural-language-prompt-examples)
+* [🔧 Troubleshooting & FAQ](#-troubleshooting--faq)
+* [🔒 Security & Git Best Practices](#-security--git-best-practices)
+* [📄 License](#-license)
+
+---
+
+## ⚡ Quick Start (60-Second Install)
+
+Run the zero-dependency terminal installer directly from your project root (or any folder for global install) — **no manual `git clone` required**:
+
+```bash
+npx github:CheckSim/crescendo
+```
+
+> [!TIP]
+> **Prerequisites:** **Node.js >= 18.0.0** (`node -v`) and at least one supported AI environment (**[Google Antigravity](https://antigravity.google)**, **Claude Code**, or **OpenAI Codex CLI**).
+
+### What the interactive installer does for you
+1. **Language selection** (`English` / `Italiano`).
+2. **Environment auto-detection**: detects **Google Antigravity**, **Claude Code**, and **OpenAI Codex CLI** on your machine and lets you pick one or multiple targets.
+3. **Installation scope**: choose **Current project only** (`.agents/plugins/`, `.mcp.json`, `.codex/config.toml`) or **Global** (`~/.gemini/config/plugins/`, `~/.claude.json`, `~/.codex/config.toml`).
+4. **Guided Credentials Wizard**: drag & drop (or paste) your Google Cloud Service Account JSON, validate your numeric GA4 Property ID and PageSpeed API Key, optionally auto-generate an IndexNow key, and save `credentials.json` with `chmod 600` (see the [manual credentials guide](#-step-by-step-credentials-setup-from-scratch) if setting up GCP from scratch).
+5. **Live API Verification & Integrity Tests**: optionally runs live OAuth2/GSC/GA4/PageSpeed smoke checks plus the automated plugin test suite.
+
+<details>
+<summary><strong>CLI Flags, Reconfiguration & Manual Clone Options</strong></summary>
+
+```bash
+# Non-interactive / targeted flags:
+npx github:CheckSim/crescendo --project --env=antigravity,claude --lang=en
+npx github:CheckSim/crescendo --global
+
+# Reconfigure or update credentials later:
+npx github:CheckSim/crescendo --reconfigure
+# Or from inside the installed plugin folder:
+npm run reconfigure
+
+# Or clone manually and run locally:
+git clone https://github.com/CheckSim/crescendo.git
+cd crescendo
+npm run setup
+```
+
+</details>
+
+---
+
+## 🧩 What's Included (4 MCP Servers)
+
 By leveraging 4 Model Context Protocol (MCP) servers, the agent inspects real production data and provides full-funnel organic growth execution:
 1. **Google Search Console** (`google-search-console`): Real search queries, impressions, CTR, average positions, sitemaps, and URL indexing inspection.
 2. **Google Analytics 4** (`google-analytics`): Sessions, user acquisition channels (organic, direct, referral, social), conversions, and custom events.
@@ -20,8 +82,6 @@ By leveraging 4 Model Context Protocol (MCP) servers, the agent inspects real pr
    - **Live SERP & Competitor Intelligence**: Top 10 rankings, People Also Ask (PAA) questions, and deep competitor content scraping.
    - **Generative Engine Optimization (GEO)**: `llms.txt` linter and AI citation benchmarking (Perplexity / Gemini).
    - **Community Intent Monitor**: Reddit & Hacker News thread discovery for zero-budget organic distribution.
-
-> 🇮🇹 *Per la guida completa in lingua italiana, consulta [README_IT.md](./README_IT.md).*
 
 ---
 
@@ -106,50 +166,6 @@ The plugin includes comprehensive, production-tested reference playbooks:
    - 6 actionable experiments prioritized using the **ICE Framework** (Impact, Confidence, Ease): Free tool/calculator magnets, viral URL sharing loops, SERP pixel maximizers (FAQPage), embeddable widgets, community-first distribution.
 4. **[Free Tools & Diagnostics Stack](./.agents/plugins/crescendo/skills/crescendo/references/free_tools_stack.md)**:
    - Curated list of 100% free tools for keyword discovery, intent research, technical auditing, and Schema validation.
-
----
-
-## ⚡ Prerequisites
-
-Before installing, make sure you have:
-* At least one supported AI environment installed: **[Google Antigravity](https://antigravity.google)**, **Claude Code**, or **OpenAI Codex CLI**.
-* **Node.js (>= 18.0.0)** and `npx` installed on your machine (`node -v`).
-* A Google Cloud Project with the free APIs enabled (the terminal wizard will walk you through this step-by-step).
-
----
-
-## 🚀 60-Second Interactive Installation (Recommended)
-
-Run the zero-dependency terminal installer directly from your project root (or any folder for global install) — **no manual `git clone` required**:
-
-```bash
-npx github:CheckSim/crescendo
-```
-
-The interactive wizard will guide you through:
-1. **Language selection** (`English` / `Italiano`).
-2. **Environment auto-detection**: automatically detects **Google Antigravity**, **Claude Code**, and **OpenAI Codex CLI** on your machine and lets you pick one or multiple targets.
-3. **Installation scope**: choose between **Current project only** (`.agents/plugins/`, `.mcp.json`, `.codex/config.toml`) or **Global** (`~/.gemini/config/plugins/`, `~/.claude.json`, `~/.codex/config.toml`).
-4. **Guided Credentials Wizard**: drag & drop (or paste) your Google Cloud Service Account JSON, validate your numeric GA4 Property ID and PageSpeed API Key, optionally auto-generate an IndexNow key, and save `credentials.json` with `chmod 600`.
-5. **Live API Verification & Integrity Tests**: optionally runs live OAuth2/GSC/GA4/PageSpeed smoke checks plus the automated plugin test suite.
-
-### Useful CLI Flags & Local Clone Setup
-
-```bash
-# Non-interactive / targeted flags:
-npx github:CheckSim/crescendo --project --env=antigravity,claude --lang=en
-npx github:CheckSim/crescendo --global
-
-# Reconfigure or update credentials later:
-npx github:CheckSim/crescendo --reconfigure
-# Or from inside the installed plugin folder:
-npm run reconfigure
-
-# Or clone manually and run locally:
-git clone https://github.com/CheckSim/crescendo.git
-cd crescendo
-npm run setup
-```
 
 ---
 

@@ -8,6 +8,68 @@
 
 **Crescendo** è un plugin autonomo e pronto all'uso (compatibile con **Google Antigravity**, **Claude Code** e **OpenAI Codex CLI**) che trasforma il tuo assistente AI in un consulente senior di SEO tecnica, GEO, ottimizzazione dei contenuti, crescita organica e monitoraggio delle performance Core Web Vitals a **costo zero (zero budget ADV)**.
 
+> 🇬🇧 *For the English documentation, see [README.md](./README.md).*
+
+---
+
+## 📑 Indice
+
+* [⚡ Quick Start (Installazione in 60 Secondi)](#-quick-start-installazione-in-60-secondi)
+* [🧩 Cosa Include (4 Server MCP)](#-cosa-include-4-server-mcp)
+* [🧠 Come Funziona: Risoluzione Dinamica & Auto-Discovery](#-come-funziona-risoluzione-dinamica--auto-discovery)
+* [📁 Struttura del Plugin](#-struttura-del-plugin)
+* [📚 4 Playbook Specialistici Inclusi](#-4-playbook-specialistici-inclusi)
+* [🛠️ Guida Passo-Passo alla Configurazione Credenziali](#-guida-passo-passo-alla-configurazione-credenziali)
+* [💬 Esempi di Utilizzo in Linguaggio Naturale](#-esempi-di-utilizzo-in-linguaggio-naturale)
+* [🔧 Risoluzione Problemi & Domande Frequenti (FAQ)](#-risoluzione-problemi--domande-frequenti-faq)
+* [🔒 Sicurezza e Best Practice Git](#-sicurezza-e-best-practice-git)
+* [📄 Licenza](#-licenza)
+
+---
+
+## ⚡ Quick Start (Installazione in 60 Secondi)
+
+Lancia l'installer interattivo da terminale direttamente dalla root del tuo progetto (o da qualsiasi cartella per l'installazione globale) — **senza `git clone` manuale**:
+
+```bash
+npx github:CheckSim/crescendo
+```
+
+> [!TIP]
+> **Prerequisiti:** **Node.js >= 18.0.0** (`node -v`) e almeno un ambiente AI compatibile (**[Google Antigravity](https://antigravity.google)**, **Claude Code** oppure **OpenAI Codex CLI**).
+
+### Cosa fa l'installer interattivo per te
+1. **Scelta della lingua** (`Italiano` / `English`).
+2. **Rilevamento automatico degli ambienti**: individua automaticamente **Google Antigravity**, **Claude Code** e **OpenAI Codex CLI** sulla tua macchina e ti fa scegliere uno o più target.
+3. **Scelta dello scope**: installazione **Solo nel progetto corrente** (`.agents/plugins/`, `.mcp.json`, `.codex/config.toml`) oppure **Globale** (`~/.gemini/config/plugins/`, `~/.claude.json`, `~/.codex/config.toml`).
+4. **Wizard Credenziali Guidato**: trascina nel terminale (o incolla) il JSON del Service Account Google Cloud, inserisci il GA4 Property ID numerico e la Google API Key per PageSpeed con validazione immediata, genera opzionalmente la chiave IndexNow e salva `credentials.json` con permessi `600` (vedi la [guida passo-passo](#-guida-passo-passo-alla-configurazione-credenziali) se parti da zero su Google Cloud).
+5. **Verifica Live & Test Integrità**: testa opzionalmente le API Google (OAuth2, GSC, GA4, PageSpeed) ed esegue la suite di test automatici.
+
+<details>
+<summary><strong>Flag CLI Utili, Riconfigurazione & Setup da Clone Locale</strong></summary>
+
+```bash
+# Avvio con flag diretti:
+npx github:CheckSim/crescendo --project --env=antigravity,claude --lang=it
+npx github:CheckSim/crescendo --global
+
+# Riconfigurare o aggiornare le credenziali in seguito:
+npx github:CheckSim/crescendo --reconfigure
+# Oppure dalla cartella del plugin installato:
+npm run reconfigure
+
+# In alternativa, dopo git clone manuale:
+git clone https://github.com/CheckSim/crescendo.git
+cd crescendo
+npm run setup
+```
+
+</details>
+
+---
+
+## 🧩 Cosa Include (4 Server MCP)
+
 Grazie all'integrazione di 4 server MCP (Model Context Protocol), l'agente analizza dati reali e copre l'intero funnel di crescita organica:
 1. **Google Search Console** (`google-search-console`): Query reali digitate dagli utenti, impression, click, CTR, posizionamenti medi, sitemap e stato di indicizzazione.
 2. **Google Analytics 4** (`google-analytics`): Sessioni, canali di acquisizione (organico, direct, referral, social), conversioni ed eventi personalizzati.
@@ -104,50 +166,6 @@ Il plugin include guide strategiche di riferimento immediatamente consultabili d
    - 6 esperimenti prioritizzati con il framework **ICE** (Impatto, Confidenza, Facilità): calcolatori gratuiti, viral loop di condivisione URL, rich snippet FAQ, widget embeddabili e community distribution.
 4. **[Stack di Strumenti Gratuiti](./.agents/plugins/crescendo/skills/crescendo/references/free_tools_stack.md)**:
    - Selezione dei migliori tool a costo zero per keyword discovery, crawling e validazione dati strutturati.
-
----
-
-## ⚡ Prerequisiti
-
-Prima di iniziare, assicurati di avere:
-* Almeno un ambiente AI compatibile installato: **[Google Antigravity](https://antigravity.google)**, **Claude Code** oppure **OpenAI Codex CLI**.
-* **Node.js (>= 18.0.0)** e `npx` installati sulla macchina (`node -v`).
-* Un progetto Google Cloud con le API gratuite abilitate (il wizard da terminale ti guiderà passo dopo passo).
-
----
-
-## 🚀 Installazione Guidata in 60 Secondi (Consigliata)
-
-Lancia l'installer interattivo direttamente dalla root del tuo progetto (o da qualsiasi cartella per l'installazione globale) — **senza `git clone` manuale**:
-
-```bash
-npx github:CheckSim/crescendo
-```
-
-Il wizard da terminale ti guiderà passo-passo:
-1. **Scelta della lingua** (`Italiano` / `English`).
-2. **Rilevamento automatico degli ambienti**: individua automaticamente **Google Antigravity**, **Claude Code** e **OpenAI Codex CLI** sulla tua macchina e ti fa scegliere uno o più target.
-3. **Scelta dello scope**: installazione **Solo nel progetto corrente** (`.agents/plugins/`, `.mcp.json`, `.codex/config.toml`) oppure **Globale** (`~/.gemini/config/plugins/`, `~/.claude.json`, `~/.codex/config.toml`).
-4. **Wizard Credenziali Guidato**: trascina nel terminale (o incolla) il JSON del Service Account Google Cloud, inserisci il GA4 Property ID numerico e la Google API Key per PageSpeed con validazione immediata, genera opzionalmente la chiave IndexNow e salva `credentials.json` con permessi `600`.
-5. **Verifica Live & Test Integrità**: testa opzionalmente le API Google (OAuth2, GSC, GA4, PageSpeed) ed esegue la suite di test automatici.
-
-### Flag CLI Utili & Setup da Clone Locale
-
-```bash
-# Avvio con flag diretti:
-npx github:CheckSim/crescendo --project --env=antigravity,claude --lang=it
-npx github:CheckSim/crescendo --global
-
-# Riconfigurare o aggiornare le credenziali in seguito:
-npx github:CheckSim/crescendo --reconfigure
-# Oppure dalla cartella del plugin installato:
-npm run reconfigure
-
-# In alternativa, dopo git clone manuale:
-git clone https://github.com/CheckSim/crescendo.git
-cd crescendo
-npm run setup
-```
 
 ---
 
